@@ -19,11 +19,11 @@ Until `config.js` is filled in, the app runs in **preview mode**: everything wor
 ## 1. Create the Firebase project (about 10 minutes)
 
 1. Go to <https://console.firebase.google.com> and sign in with the company Google account.
-2. **Add project** → name it `kadij-ledger` → you can turn Google Analytics off → **Create**.
+2. **Add project** → name it `kadij-crm` → you can turn Google Analytics off → **Create**.
 3. **Build → Firestore Database → Create database** → location **asia-south1 (Mumbai)** → start in **production mode**.
 4. **Build → Authentication → Get started → Sign-in method → Email/Password → Enable → Save**.
 5. In Authentication, open **Settings → User actions** and **untick "Enable create (sign-up)"**, so only people you add can have accounts.
-6. **Project settings (gear icon) → General → Your apps → Web (`</>`)** → nickname `kadij-ledger` → **Register app**.
+6. **Project settings (gear icon) → General → Your apps → Web (`</>`)** → nickname `kadij-crm` → **Register app**.
    Copy the values in `firebaseConfig` into **`config.js`** and commit the change.
 
 ## 2. Add the team's logins
