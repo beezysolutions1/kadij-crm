@@ -1,0 +1,4 @@
+.DS_Store
+.vercel
+.firebase
+node_modules

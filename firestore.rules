@@ -1,0 +1,21 @@
+rules_version = '2';
+
+// Only the email addresses listed below can read or change KADIJ's records.
+// Add each team member's sign-in email (in lower case), then publish the rules again.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isTeam() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() in [
+          'rashidp.connect@gmail.com'
+          // , 'working.partner@example.com'   <- add the working partner's email here
+        ];
+    }
+
+    match /{document=**} {
+      allow read, write: if isTeam();
+    }
+  }
+}
