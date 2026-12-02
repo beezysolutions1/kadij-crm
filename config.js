@@ -1,5 +1,5 @@
 /*
-  KADIJ Ledger: Firebase settings for the kadij-crm project.
+  KADIJ CRM: Firebase settings for the kadij-crm project.
 
   These values are not secret: Firebase relies on sign-in and firestore.rules to protect the data.
   To move to another Firebase project, paste its "firebaseConfig" values here
