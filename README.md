@@ -1,4 +1,4 @@
-# KADIJ Ledger: putting it live
+# KADIJ CRM: putting it live
 
 KADIJ's stock, sales, expenses and profit tracker. It is one page (`index.html`) plus a few setup files.
 Data is saved in **Google Firebase** (the free plan is enough), and everyone signs in with an email and password.
