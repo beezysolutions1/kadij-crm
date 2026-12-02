@@ -494,7 +494,7 @@ const sorted=(o,f,desc=true)=>vals(o).sort((a,b)=>{const x=f(a),y=f(b);return (x
 /* ---------- storage ---------- */
 const COLL={products:"products",moves:"stockMoves",sales:"sales",expenses:"expenses"};
 async function put(kind,doc){
-  if(!S.canWrite){toast("You have view-only access to this ledger.");return false}
+  if(!S.canWrite){toast("You have view-only access to this CRM.");return false}
   const id=doc.id||uid(); const body={...doc,id,updatedAt:new Date().toISOString()};
   if(S.db){
     try{await S.db.collection(COLL[kind]).doc(id).set(body);return true}
@@ -537,7 +537,7 @@ V.overview=()=>{
   return `
   <div class="head"><div><h1>Overview</h1><p>${esc(r.label)} · ${fmtDate(r.from)} to ${fmtDate(r.to)}</p></div>
     <div class="tools">${periodSelect("period")}${addBtn("new-sale","Record sale")}</div></div>
-  ${noData&&S.canWrite?`<div class="banner info"><span>Your ledger is empty. Start by adding your products, or load sample data to see how everything works.</span><span class="tools"><button class="btn sm" data-act="sample">Load sample data</button><button class="btn sm primary" data-act="new-product">Add first product</button></span></div>`:""}
+  ${noData&&S.canWrite?`<div class="banner info"><span>Your CRM is empty. Start by adding your products, or load sample data to see how everything works.</span><span class="tools"><button class="btn sm" data-act="sample">Load sample data</button><button class="btn sm primary" data-act="new-product">Add first product</button></span></div>`:""}
   <section class="kpis" aria-label="Key figures">
     <div class="kpi"><div class="l">Revenue</div><div class="v">${inr0(p.revenue)}</div><div class="s">${p.orders} orders · ${p.units} pieces</div></div>
     <div class="kpi"><div class="l">Gross profit</div><div class="v ${p.gross<0?"neg":""}">${inr0(p.gross)}</div><div class="s">${pct(p.grossMargin)} margin after product cost</div></div>
@@ -735,7 +735,7 @@ V.accounts=()=>{
 
 V.setup=()=>{
   const s=S.settings;const hasSample=[...vals(S.products),...vals(S.sales),...vals(S.moves),...vals(S.expenses)].some(x=>x.sample);
-  return `<div class="head"><div><h1>Setup</h1><p>Rules the ledger uses for alerts and the profit split.</p></div></div>
+  return `<div class="head"><div><h1>Setup</h1><p>Rules the CRM uses for alerts and the profit split.</p></div></div>
   <section class="panel" style="max-width:640px"><form id="setform" class="form">
     <div class="f"><label for="s-dead">Dead stock after (days without a sale)</label><input id="s-dead" type="number" min="7" step="1" value="${num(s.deadDays)}" ${S.canWrite?"":"disabled"}></div>
     <div class="f"><label for="s-share">Working partner's profit share (%)</label><input id="s-share" type="number" min="0" max="49" step="0.5" value="${num(s.partnerShare)}" ${S.canWrite?"":"disabled"}><span class="hint">10% to start, up to 49% as decided by Rashid</span></div>
@@ -760,12 +760,12 @@ function render(){
   const loading=S.db&&!Object.values(S.loaded).every(Boolean);
   let banner="";
   if(S.mode==="memory") banner=`<div class="banner"><span>Preview mode: Firebase isn't connected yet, so nothing you enter is saved. Fill in config.js to go live.</span></div>`;
-  else if(S.offline) banner=`<div class="banner"><span>Can't reach the ledger right now. Figures may be out of date.</span></div>`;
+  else if(S.offline) banner=`<div class="banner"><span>Can't reach the CRM right now. Figures may be out of date.</span></div>`;
   
   const sample=[...vals(S.products),...vals(S.sales)].some(x=>x.sample);
   if(sample&&S.canWrite) banner+=`<div class="banner"><span>Sample data is showing. Remove it before entering your real records.</span><button class="btn sm" data-act="clear-sample">Remove sample data</button></div>`;
   const y=window.scrollY;
-  $("#view").innerHTML=banner+(loading?`<div class="head"><div><h1>${esc(v[0].toUpperCase()+v.slice(1))}</h1><p>Loading the ledger…</p></div></div>`:V[v]());
+  $("#view").innerHTML=banner+(loading?`<div class="head"><div><h1>${esc(v[0].toUpperCase()+v.slice(1))}</h1><p>Loading…</p></div></div>`:V[v]());
   window.scrollTo(0,y);
   $("#sidefoot").innerHTML=S.mode==="db"?`<b>${vals(S.products).length}</b> products · <b>${vals(S.sales).length}</b> sales<br>${esc(S.user&&S.user.email||"")}<br><button class="linkbtn" type="button" data-signout>Sign out</button>`:S.mode==="memory"?"Preview mode · not saving":"Connecting…";
 }
@@ -789,7 +789,7 @@ function productForm(p){
     <div class="f"><label for="p-buy">Buying price (₹ each)</label><input id="p-buy" type="number" min="0" step="0.01" required value="${esc(p.buyPrice??"")}"></div>
     <div class="f"><label for="p-sell">Selling price (₹ each)</label><input id="p-sell" type="number" min="0" step="0.01" required value="${esc(p.sellPrice??"")}"></div>
     <div class="calc" id="p-calc"></div>
-    <div class="f"><label for="p-open">Opening stock (pieces)</label><input id="p-open" type="number" step="1" value="${esc(p.openingStock??0)}"><span class="hint">Pieces you had before using the ledger</span></div>
+    <div class="f"><label for="p-open">Opening stock (pieces)</label><input id="p-open" type="number" step="1" value="${esc(p.openingStock??0)}"><span class="hint">Pieces you had before using the CRM</span></div>
     <div class="f"><label for="p-low">Low-stock alert at</label><input id="p-low" type="number" min="0" step="1" value="${esc(p.reorderLevel??2)}"></div>
     <div class="f"><label for="p-sup">Supplier</label><input id="p-sup" value="${esc(p.supplier)}"></div>
     <div class="f"><label for="p-added">Added on</label><input id="p-added" type="date" value="${esc(p.addedOn||today())}"></div>

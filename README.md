@@ -39,7 +39,7 @@ Anyone not on that list can sign in but sees no data. To remove someone, delete 
 The repo is connected to the **Beezy Solutions** team on Vercel, so every push to `main` redeploys automatically.
 
 After the first deploy, add the site's domain in Firebase so sign-in works there:
-**Authentication → Settings → Authorized domains → Add domain** → enter the Vercel address (for example `kadij-crm.vercel.app`) and any custom domain such as `ledger.kadij.in`.
+**Authentication → Settings → Authorized domains → Add domain** → enter the Vercel address (for example `kadij-crm.vercel.app`) and any custom domain such as `crm.kadij.in`.
 
 ## How the numbers work
 
